@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-lab-graph-plotter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lab graph plotter with a best-fit line, slope, correlation and residuals, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
