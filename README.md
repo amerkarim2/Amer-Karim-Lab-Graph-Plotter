@@ -4,7 +4,7 @@ Type the readings from a physics practical and the page draws them with a
 best-fit straight line, then gives the slope, the intercept, how good the fit
 is, and the leftover error at each point.
 
-Live page: <https://amerkarim114-hab.github.io/Amer-Karim-Lab-Graph-Plotter/>
+Live page: <https://amerkarim2.github.io/Amer-Karim-Lab-Graph-Plotter/>
 
 ## What it does
 
@@ -35,7 +35,7 @@ zero.
 ## Run it
 
 ```sh
-git clone https://github.com/amerkarim114-hab/Amer-Karim-Lab-Graph-Plotter.git
+git clone https://github.com/amerkarim2/Amer-Karim-Lab-Graph-Plotter.git
 cd Amer-Karim-Lab-Graph-Plotter
 node --test        # 14 tests, Node 18 or newer
 ```
