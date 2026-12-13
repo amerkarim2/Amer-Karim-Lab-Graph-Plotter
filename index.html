@@ -17,7 +17,7 @@ main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
 .hint{color:var(--dim);font-size:13px;margin:0 0 12px}
 textarea,input{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;font-family:inherit}
 textarea{width:100%;min-height:120px}
-input{width:150px}
+input{width:150px;direction:ltr;unicode-bidi:isolate;text-align:left}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px}
 label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
 button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
@@ -26,7 +26,7 @@ canvas{width:100%;max-width:840px;background:#0d1017;border:1px solid var(--line
 .out table{border-collapse:collapse;width:100%}
 .out td{padding:5px 8px;border-bottom:1px solid var(--line)}
 .out td:first-child{color:var(--dim);width:40%}
-.out td:last-child{direction:ltr;text-align:right}
+.out td:last-child{direction:ltr;unicode-bidi:isolate;text-align:right}
 .err{color:#ff8a8a}
 footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
 </style>
@@ -75,9 +75,10 @@ function fmt(v, dp){
 }
 function table(el, pairs){
   var h = '<table>';
-  for (var i = 0; i < pairs.length; i++) h += '<tr><td>' + pairs[i][0] + '</td><td>' + pairs[i][1] + '</td></tr>';
+  for (var i = 0; i < pairs.length; i++) h += '<tr><td>' + pairs[i][0] + '</td><td>' + ltrValue(pairs[i][1]) + '</td></tr>';
   el.innerHTML = h + '</table>';
 }
+function ltrValue(v){ return '<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">' + String(v).replace(/\u2212/g, '-') + '</span>'; }
 function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
 var last = null;
 function draw(points, reg, xl, yl){
