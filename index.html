@@ -91,14 +91,18 @@ function draw(points, reg, xl, yl){
   for (i = 0; i < lay.xTicks.length; i++) {
     p = lay.toPx(lay.xTicks[i], lay.bounds.yMin);
     ctx.beginPath(); ctx.moveTo(p.px, lay.pad); ctx.lineTo(p.px, cv.height - lay.pad); ctx.stroke();
-    ctx.fillText(GraphLib.fmtTick(lay.xTicks[i]), p.px - 8, cv.height - lay.pad + 16);
+    ctx.textAlign = 'center';
+    ctx.fillText(GraphLib.fmtTick(lay.xTicks[i]), p.px, cv.height - lay.pad + 16);
   }
   for (i = 0; i < lay.yTicks.length; i++) {
     p = lay.toPx(lay.bounds.xMin, lay.yTicks[i]);
     ctx.beginPath(); ctx.moveTo(lay.pad, p.py); ctx.lineTo(cv.width - lay.pad, p.py); ctx.stroke();
-    ctx.fillText(GraphLib.fmtTick(lay.yTicks[i]), 6, p.py + 4);
+    ctx.textAlign = 'right';
+    ctx.fillText(GraphLib.fmtTick(lay.yTicks[i]), lay.pad - 6, p.py + 4);
   }
+  ctx.textAlign = 'center';
   ctx.fillText(xl, cv.width / 2, cv.height - 10);
+  ctx.textAlign = 'left';
   ctx.fillText(yl, 6, 20);
   if (reg && reg.ok) {
     var a = lay.toPx(lay.bounds.xMin, GraphLib.predict(reg.m, reg.b, lay.bounds.xMin));
