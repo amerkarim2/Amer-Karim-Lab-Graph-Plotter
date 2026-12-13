@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amer Karim — Lab Graph Plotter</title>
+<title>عامر كريم — راسم بيانات المختبر | Amer Karim</title>
 <style>
 :root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
 *{box-sizing:border-box}
@@ -32,37 +32,37 @@ footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-s
 </head>
 <body>
 <header>
-  <h1>Lab Graph Plotter</h1>
-  <p>Paste your readings, see the points and the best-fit line, and read off the slope. No libraries, drawn on a canvas. Built for Thanawiya physics lab reports by Amer Karim.</p>
+  <h1>راسم بيانات المختبر</h1>
+  <p>الصق قراءاتك لترى النقاط وخط أفضل تطابق وتقرأ الميل. الرسم على <span class="ltr">canvas</span> بلا مكتبات. إعداد المهندس عامر كريم لتقارير مختبر الفيزياء في الثانوية العامة.</p>
 </header>
 <main>
   <section class="card">
-    <h2>1. Readings and plot</h2>
-    <p class="hint">One reading per line as "x y" or "x, y". Semicolons also separate readings.</p>
+    <h2>١. القراءات والرسم</h2>
+    <p class="hint">قراءة في كل سطر على صورة <span class="ltr">x y</span> أو <span class="ltr">x, y</span>. والفاصلة المنقوطة تفصل بين القراءات أيضًا.</p>
     <textarea id="data">1, 2.1
 2, 3.9
 3, 6.2
 4, 7.8
 5, 10.1</textarea>
     <div class="row">
-      <label>x label<input id="xl" type="text" value="x"></label>
-      <label>y label<input id="yl" type="text" value="y"></label>
-      <button id="btnPlot">Plot and fit</button>
+      <label>اسم المحور <span class="ltr">x</span><input id="xl" type="text" value="x"></label>
+      <label>اسم المحور <span class="ltr">y</span><input id="yl" type="text" value="y"></label>
+      <button id="btnPlot">ارسم وطابق</button>
     </div>
     <canvas id="cv" width="840" height="460"></canvas>
     <div class="out" id="outPlot"></div>
   </section>
   <section class="card">
-    <h2>2. Read a value off the line</h2>
-    <p class="hint">Predict y for an x using the fitted line, and see how far the readings sit from it.</p>
+    <h2>٢. اقرأ قيمة من الخط</h2>
+    <p class="hint">توقّع <span class="ltr">y</span> لقيمة <span class="ltr">x</span> من الخط المطابق، وانظر بُعد القراءات عنه.</p>
     <div class="row">
-      <label>x<input id="px" type="number" value="6" step="any"></label>
-      <button id="btnPredict">Predict y</button>
+      <label><span class="ltr">x</span><input id="px" type="number" value="6" step="any"></label>
+      <button id="btnPredict">توقّع y</button>
     </div>
     <div class="out" id="outPredict"></div>
   </section>
 </main>
-<footer>Amer Karim · graph tool · least-squares line, results rounded to 4 decimals.</footer>
+<footer>المهندس عامر كريم · <span class="ltr">Amer Karim</span> · أداة الرسم البياني · خط المربعات الصغرى، والنتائج مقربة إلى أربع مراتب عشرية.</footer>
 <script src="lib.js"></script>
 <script>
 function $(id){ return document.getElementById(id); }
@@ -114,8 +114,8 @@ function draw(points, reg, xl, yl){
 }
 $('btnPlot').onclick = function(){
   var parsed = GraphLib.parsePoints($('data').value);
-  if (!parsed.ok) { fail($('outPlot'), 'These lines are not readings: ' + parsed.bad.join(' ; ')); return; }
-  if (parsed.points.length < 2) { fail($('outPlot'), 'Enter at least two readings.'); return; }
+  if (!parsed.ok) { fail($('outPlot'), 'هذه السطور ليست قراءات: ' + parsed.bad.join(' ; ')); return; }
+  if (parsed.points.length < 2) { fail($('outPlot'), 'أدخل قراءتين على الأقل.'); return; }
   var reg = GraphLib.regression(parsed.points);
   if (!reg.ok) { fail($('outPlot'), reg.reason); return; }
   var res = GraphLib.residuals(parsed.points, reg.m, reg.b);
@@ -123,27 +123,27 @@ $('btnPlot').onclick = function(){
   last = { points: parsed.points, reg: reg };
   var xi = GraphLib.interceptX(reg.m, reg.b);
   table($('outPlot'), [
-    ['Readings', String(reg.n)],
-    ['Slope', fmt(reg.m)],
-    ['y-intercept', fmt(reg.b)],
-    ['Line', 'y = ' + fmt(reg.m) + 'x ' + (reg.b < 0 ? '− ' : '+ ') + fmt(Math.abs(reg.b))],
-    ['x-intercept', xi === null ? 'none (flat line)' : fmt(xi)],
-    ['Correlation r', fmt(reg.r)],
+    ['عدد القراءات', String(reg.n)],
+    ['الميل', fmt(reg.m)],
+    ['تقاطع المحور y', fmt(reg.b)],
+    ['الخط', 'y = ' + fmt(reg.m) + 'x ' + (reg.b < 0 ? '− ' : '+ ') + fmt(Math.abs(reg.b))],
+    ['تقاطع المحور x', xi === null ? 'لا يوجد (خط أفقي)' : fmt(xi)],
+    ['معامل الارتباط r', fmt(reg.r)],
     ['r²', fmt(reg.r2)],
-    ['Typical distance from the line', fmt(res.rmse)],
-    ['Furthest reading off the line', fmt(Math.abs(res.worst))]
+    ['البعد المعتاد عن الخط', fmt(res.rmse)],
+    ['أبعد قراءة عن الخط', fmt(Math.abs(res.worst))]
   ]);
 };
 $('btnPredict').onclick = function(){
   var x = parseFloat($('px').value);
-  if (!isFinite(x)) { fail($('outPredict'), 'Enter x as a number.'); return; }
+  if (!isFinite(x)) { fail($('outPredict'), 'أدخل x كرقم.'); return; }
   if (!last) { $('btnPlot').onclick(); }
-  if (!last) { fail($('outPredict'), 'Plot some valid readings first.'); return; }
+  if (!last) { fail($('outPredict'), 'ارسم قراءات صحيحة أولًا.'); return; }
   var r = last.reg;
   table($('outPredict'), [
     ['x', fmt(x)],
-    ['Predicted y', fmt(GraphLib.predict(r.m, r.b, x))],
-    ['Inside the measured range', (x >= GraphLib.bounds(last.points).xMin && x <= GraphLib.bounds(last.points).xMax) ? 'yes, interpolation' : 'no, extrapolation: trust it less']
+    ['القيمة المتوقعة y', fmt(GraphLib.predict(r.m, r.b, x))],
+    ['داخل المدى المقاس', (x >= GraphLib.bounds(last.points).xMin && x <= GraphLib.bounds(last.points).xMax) ? 'نعم، استكمال داخلي' : 'لا، استكمال خارجي: ثق به أقل']
   ]);
 };
 </script>

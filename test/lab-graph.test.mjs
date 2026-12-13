@@ -76,7 +76,7 @@ test("lines that cannot be fitted are refused", () => {
   assert.equal(G.regression([{ x: 1, y: 2 }]).ok, false, "one point is not a line");
   const vert = G.regression([{ x: 2, y: 1 }, { x: 2, y: 5 }]);
   assert.equal(vert.ok, false);
-  assert.match(vert.reason, /same/);
+  assert.match(vert.reason, /متساوية/);
 });
 
 test("a flat line has no correlation to report", () => {

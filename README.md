@@ -1,5 +1,8 @@
 # Amer Karim — Lab Graph Plotter
 
+The page is Arabic throughout: heading, labels, hints, card captions, the result rows and every refusal
+message. Only the axis names, the numbers and the fitted line stay Latin, inside left-to-right spans.
+
 Type the readings from a physics practical and the page draws them with a
 best-fit straight line, then gives the slope, the intercept, how good the fit
 is, and the leftover error at each point.

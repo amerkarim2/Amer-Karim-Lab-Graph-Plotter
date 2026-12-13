@@ -86,14 +86,14 @@
   }
 
   function regression(points) {
-    if (!points || points.length < 2) return { ok: false, reason: 'need at least two points' };
+    if (!points || points.length < 2) return { ok: false, reason: 'تحتاج نقطتين على الأقل' };
     var n = points.length, sx = 0, sy = 0, sxx = 0, sxy = 0, syy = 0;
     for (var i = 0; i < n; i++) {
       var p = points[i];
       sx += p.x; sy += p.y; sxx += p.x * p.x; sxy += p.x * p.y; syy += p.y * p.y;
     }
     var den = n * sxx - sx * sx;
-    if (Math.abs(den) < 1e-12) return { ok: false, reason: 'all x values are the same: no straight line fits' };
+    if (Math.abs(den) < 1e-12) return { ok: false, reason: 'كل قيم x متساوية: لا ينطبق مستقيم واحد' };
     var m = (n * sxy - sx * sy) / den;
     var b = (sy - m * sx) / n;
     var rDen = Math.sqrt((n * sxx - sx * sx) * (n * syy - sy * sy));
